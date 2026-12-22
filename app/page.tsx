@@ -15,9 +15,6 @@ const EMPTY_PROGRESS: Record<string, number> = {};
 const subscribeToLocation = (callback: () => void) => { window.addEventListener("popstate", callback); return () => window.removeEventListener("popstate", callback); };
 const getLocationSearch = () => window.location.search;
 const getServerSearch = () => "";
-const subscribeToDay = (callback: () => void) => { const timer = window.setInterval(callback, 60000); return () => window.clearInterval(timer); };
-const getDailyIndex = () => Math.floor(Date.now() / 86400000) % articles.length;
-const getServerDailyIndex = () => 0;
 const trendingIds = ["neural-networks", "satellite-orbits", "blue-sky", "antennas-signals", "time-zones"];
 const variants: CardVariant[] = ["visual", "fact", "quick", "question", "deep", "visual", "quick", "deep", "fact", "question"];
 
@@ -26,7 +23,6 @@ export default function Home() {
   const [query, setQuery] = useState("");
   const [mode, setMode] = useState<FeedMode>("For You");
   const [surpriseId, setSurpriseId] = useState<string | null>(null);
-  const dailyIndex = useSyncExternalStore(subscribeToDay, getDailyIndex, getServerDailyIndex);
   const [savedIds, setSavedIds] = useStoredState(ARTICLE_SAVED_KEY, EMPTY_IDS);
   const [learnedIds, setLearnedIds] = useStoredState(ARTICLE_LEARNED_KEY, EMPTY_IDS);
   const [likedIds, setLikedIds] = useStoredState(ARTICLE_LIKED_KEY, EMPTY_IDS);
@@ -48,7 +44,7 @@ export default function Home() {
     if (mode === "Surprise Me" && surpriseId) result = result.filter((article) => article.id === surpriseId);
     return result;
   }, [activeCategory, mode, query, surpriseId]);
-  const dailyArticle = articles[dailyIndex];
+  const dailyArticle = articles[0];
   const heading = activeNav === "Explore" ? "Follow a question wherever it leads." : activeNav === "Profile" ? "Your learning corner." : "Good things to know.";
   const chooseMode = (next: FeedMode) => {
     setMode(next);
