@@ -23,6 +23,12 @@ export const ARTICLE_LIKED_KEY = "pulse-liked-articles";
 
 export const articles: Article[] = [
   {
+    id: "skin-effect-rf", category: "Science", title: "High-frequency current only uses the skin of a wire", intro: "Push alternating current faster and it stops using the middle of the wire. At Wi-Fi frequencies, only the surface carries it.",
+    explanation: "Alternating current builds a changing magnetic field inside its own conductor. That field induces eddy currents in the metal, and they oppose the flow at the centre while reinforcing it near the surface. The current crowds outward, and the crowding worsens as frequency rises. The depth where current falls to about 37 percent of its surface value is the skin depth, proportional to one over the square root of frequency. Below that layer, the copper is nearly idle.",
+    application: "At 60 Hz copper carries current 8.4 mm deep. At 2.45 GHz, inside a microwave, it is 1.3 micrometres, so plating beats solid metal.", takeaway: "A wire is not uniform: frequency decides how much of its metal is working.", minutes: 4, author: "Mansi Kale", initials: "MK",
+    diagram: { kind: "layers", labels: ["Copper core", "Skin depth", "Surface current"], note: "Current crowds to the outside as frequency rises" }, references: [{ label: "Wikipedia: Skin effect", url: "https://en.wikipedia.org/wiki/Skin_effect" }, { label: "Microwaves101: Skin depth", url: "https://www.microwaves101.com/encyclopedias/skin-depth" }],
+  },
+  {
     id: "fresnel-zone-clearance", category: "ENTC", title: "Radio needs room around the line of sight", intro: "Two antennas can see each other perfectly and still lose the link. Radio does not travel as a thin ray.",
     explanation: "Radio energy fills a cigar-shaped volume around the direct path, called the first Fresnel zone, where indirect waves arrive up to half a wavelength late. Obstructions inside that volume scatter energy away even when the visual path looks clear, so engineers keep about 60 percent of the zone radius free. The zone widens with distance and narrows as frequency rises: a 900 MHz link needs roughly twice the clearance of a 3.5 GHz one over the same span.",
     application: "A 1 km drone video link at 5.8 GHz needs 2.2 m of clear space mid-path; fly low behind a ridge and it drops.", takeaway: "Clear sight is not a clear signal; the path needs space around it.", minutes: 4, author: "Mansi Kale", initials: "MK",
