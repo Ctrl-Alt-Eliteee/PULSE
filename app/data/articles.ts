@@ -23,6 +23,12 @@ export const ARTICLE_LIKED_KEY = "pulse-liked-articles";
 
 export const articles: Article[] = [
   {
+    id: "tokenization-letters", category: "AI", title: "Your AI never sees the letters in a word", intro: "A language model is handed integers, not characters. That is why it can discuss a word and still miscount its letters.",
+    explanation: "Before a model reads anything, a tokenizer chops the text into chunks from a fixed vocabulary built by byte pair encoding: frequent strings merge into single tokens, rare ones split into pieces. The model then receives a list of integers and predicts the next integer. No character ever reaches it. A word like 'tokenization' arrives as ' token' plus 'ization', so counting letters means recalling a spelling rather than looking at one.",
+    application: "English averages about 0.75 words per token, so a 1,000-word page is roughly 1,330 tokens, and a script the vocabulary handles badly costs more.", takeaway: "The model never sees letters, only the chunks it was taught to expect.", minutes: 4, author: "Mansi Kale", initials: "MK",
+    diagram: { kind: "flow", labels: ["Text", "Tokens", "Integer ids"], note: "Letters are packed into chunks before the model sees them" }, references: [{ label: "OpenAI API docs: Key concepts (tokens)", url: "https://platform.openai.com/docs/concepts" }, { label: "Hugging Face: Tokenization algorithms", url: "https://huggingface.co/docs/transformers/tokenizer_summary" }],
+  },
+  {
     id: "rotor-tip-mach-limit", category: "Robotics", title: "Why rotor blades are capped by the speed of sound", intro: "Spin a propeller faster and thrust climbs, until the tips approach Mach 1 and shock waves, drag and noise take over.",
     explanation: "More thrust comes from spinning a rotor faster or making its disc wider, but neither is free. As blade tips approach the local speed of sound, shock waves form, drag climbs steeply and the blades roar. Engineers hold tips near Mach 0.7 and add blade area instead of rpm. The limit is set by sound, not the motor: a five-inch drone propeller at 30,000 rpm already moves its tips at 200 metres per second, 59 percent of Mach 1.",
     application: "On Mars, sound travels at 240 m/s, so Ingenuity held 2,700 rpm for Mach 0.7. Pushing past Mach 1 gained 30 percent more lift.", takeaway: "Rpm is not free: the speed of sound, not the motor, caps rotor thrust.", minutes: 4, author: "Mansi Kale", initials: "MK",
