@@ -23,6 +23,12 @@ export const ARTICLE_LIKED_KEY = "pulse-liked-articles";
 
 export const articles: Article[] = [
   {
+    id: "submarine-cables-latency", category: "General Knowledge", title: "The internet is a cable on the seafloor", intro: "Almost every message that crosses an ocean travels through glass, at two-thirds the speed of light. Distance is a hard floor.",
+    explanation: "Submarine cables carry nearly all traffic between continents. Inside, light runs through silica at about 200,000 km per second, two-thirds of its vacuum speed, because glass has a refractive index near 1.45. Every kilometre of cable therefore costs about five microseconds, and the real route follows the seabed rather than the straight line on a map. Electronics can be made faster; the physics of glass cannot.",
+    application: "Mumbai to Singapore is 3,900 km apart as the crow flies, so a round trip through glass cannot beat about 39 milliseconds.", takeaway: "Speed on the internet is set by distance and glass before bandwidth.", minutes: 4, author: "Mansi Kale", initials: "MK",
+    diagram: { kind: "map", labels: ["Mumbai", "Cable path", "Singapore"], note: "The route follows the seabed, not the straight line" }, references: [{ label: "Wikipedia: Submarine communications cable", url: "https://en.wikipedia.org/wiki/Submarine_communications_cable" }, { label: "Wikipedia: Optical fiber (refractive index and signal speed)", url: "https://en.wikipedia.org/wiki/Optical_fiber" }],
+  },
+  {
     id: "tokenization-letters", category: "AI", title: "Your AI never sees the letters in a word", intro: "A language model is handed integers, not characters. That is why it can discuss a word and still miscount its letters.",
     explanation: "Before a model reads anything, a tokenizer chops the text into chunks from a fixed vocabulary built by byte pair encoding: frequent strings merge into single tokens, rare ones split into pieces. The model then receives a list of integers and predicts the next integer. No character ever reaches it. A word like 'tokenization' arrives as ' token' plus 'ization', so counting letters means recalling a spelling rather than looking at one.",
     application: "English averages about 0.75 words per token, so a 1,000-word page is roughly 1,330 tokens, and a script the vocabulary handles badly costs more.", takeaway: "The model never sees letters, only the chunks it was taught to expect.", minutes: 4, author: "Mansi Kale", initials: "MK",
