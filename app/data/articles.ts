@@ -12,6 +12,8 @@ export type Article = {
   author: string;
   initials: string;
   diagram: { kind: DiagramKind; labels: [string, string, string]; note: string };
+  quiz?: { question: string; options: [string, string, string]; answerIndex: number; explanation: string };
+  comparison?: { left: { title: string; text: string }; right: { title: string; text: string } };
   references: { label: string; url: string }[];
 };
 
@@ -20,6 +22,7 @@ export const ARTICLE_SAVED_KEY = "pulse-saved-articles";
 export const ARTICLE_LEARNED_KEY = "pulse-learned-articles";
 export const ARTICLE_PROGRESS_KEY = "pulse-article-progress";
 export const ARTICLE_LIKED_KEY = "pulse-liked-articles";
+export const ARTICLE_ACTIVITY_DAYS_KEY = "pulse-learning-activity-days";
 
 export const articles: Article[] = [
   {
@@ -74,7 +77,9 @@ export const articles: Article[] = [
     id: "analog-digital", category: "ENTC", title: "Analogue and digital signals describe information differently", intro: "The difference is not simply old technology versus new. It is how values are represented.",
     explanation: "An analogue signal can vary continuously over a range, like a microphone voltage that follows air pressure. A digital representation uses a finite set of symbols, commonly bits. To digitize an analogue waveform, a system samples it in time and quantizes each sample to one of a finite number of levels. Sampling rate and quantization resolution affect what can be reconstructed. Real-world electrical signals remain continuous; digital systems encode measurements of them.",
     application: "A phone converts microphone audio into digital samples for processing, storage, and transmission, then converts samples back into an analogue signal for a speaker.", takeaway: "Analogue is continuous; digital uses discrete symbols and finite precision.", minutes: 4, author: "Ishita Kulkarni", initials: "IK",
-    diagram: { kind: "compare", labels: ["Continuous", "Sample", "Bit pattern"], note: "Measure a continuous signal as discrete values" }, references: [{ label: "MIT OpenCourseWare: Receivers, Antennas, and Signals", url: "https://ocw.mit.edu/courses/6-661-receivers-antennas-and-signals-spring-2003/" }],
+    diagram: { kind: "compare", labels: ["Continuous", "Sample", "Bit pattern"], note: "Measure a continuous signal as discrete values" },
+    quiz: { question: "Which signal can vary smoothly over a range?", options: ["An analogue signal", "A binary bit", "A digital code word"], answerIndex: 0, explanation: "An analogue signal represents values continuously; digital systems encode selected discrete values or symbols." },
+    comparison: { left: { title: "Analogue", text: "A continuously varying physical quantity represents the signal." }, right: { title: "Digital", text: "Values are represented with discrete symbols, often bits." } }, references: [{ label: "MIT OpenCourseWare: Receivers, Antennas, and Signals", url: "https://ocw.mit.edu/courses/6-661-receivers-antennas-and-signals-spring-2003/" }],
   },
   {
     id: "wireless-communication", category: "ENTC", title: "What happens between ‘send’ and ‘received’", intro: "Wireless communication is a chain of conversions, with the air acting as the channel between two radio systems.",
@@ -86,7 +91,8 @@ export const articles: Article[] = [
     id: "neural-networks-learn", category: "AI", title: "How a neural network learns from examples", intro: "A neural network learns by adjusting numerical connections until its outputs fit examples more closely.",
     explanation: "Each layer combines incoming values with weights and biases, then applies an activation function. During training, the model makes a prediction and a loss function measures how far it is from the target. Backpropagation calculates how changes in parameters affect that loss; an optimizer then updates the parameters. Repeating this process can uncover useful patterns, but performance on training examples alone is not enough: the model must also be evaluated on data it did not train on.",
     application: "A classifier can learn image features from labelled examples, then estimate which learned category best matches a new image.", takeaway: "Training adjusts parameters; testing checks whether learned patterns generalize.", minutes: 5, author: "Mira Joshi", initials: "MJ",
-    diagram: { kind: "layers", labels: ["Inputs", "Hidden layers", "Prediction"], note: "Signals pass through learned connections" }, references: [{ label: "Google Machine Learning Crash Course: Neural Networks", url: "https://developers.google.com/machine-learning/crash-course/neural-networks" }],
+    diagram: { kind: "layers", labels: ["Inputs", "Hidden layers", "Prediction"], note: "Signals pass through learned connections" },
+    quiz: { question: "What changes as a neural network trains?", options: ["Its weights and biases", "The labels in the dataset", "The physical input device"], answerIndex: 0, explanation: "Training uses an optimizer to adjust model parameters so the loss on examples can decrease." }, references: [{ label: "Google Machine Learning Crash Course: Neural Networks", url: "https://developers.google.com/machine-learning/crash-course/neural-networks" }],
   },
   {
     id: "gradient-descent", category: "AI", title: "Gradient descent: taking a careful step downhill", intro: "A model’s loss is a score for its current errors. Gradient descent uses that score to guide parameter updates.",
@@ -104,13 +110,15 @@ export const articles: Article[] = [
     id: "edge-ai", category: "AI", title: "Edge AI brings inference closer to the sensor", intro: "Instead of sending every input to a remote server, an edge device can run a trained model locally.",
     explanation: "Edge AI places model inference on or near the device that collects data, such as a camera, phone, or industrial sensor. Local processing can reduce network traffic and avoid waiting for a round trip to a cloud service. It can also help when connectivity is limited, though a device has finite memory, compute, and power. Model training may still happen elsewhere; deployment location and training location are separate design choices.",
     application: "A factory sensor can flag an unusual vibration locally so a control system or operator can respond without first uploading every measurement.", takeaway: "Edge AI runs a model near its data source; it is not automatically trained there.", minutes: 4, author: "Mira Joshi", initials: "MJ",
-    diagram: { kind: "compare", labels: ["Sensor", "On-device", "Cloud"], note: "Choose where data is processed" }, references: [{ label: "IBM: What Is Edge AI?", url: "https://www.ibm.com/think/topics/edge-ai" }],
+    diagram: { kind: "compare", labels: ["Sensor", "On-device", "Cloud"], note: "Choose where data is processed" },
+    comparison: { left: { title: "Edge inference", text: "A device runs the trained model near the sensor; useful when a local response matters." }, right: { title: "Cloud inference", text: "A remote server runs the model; useful when a service needs centralized compute." } }, references: [{ label: "IBM: What Is Edge AI?", url: "https://www.ibm.com/think/topics/edge-ai" }],
   },
   {
     id: "ai-vs-programming", category: "AI", title: "AI and traditional programming start from different places", intro: "In ordinary rule-based code, people specify the steps. In machine learning, examples help fit a model.",
     explanation: "A program applies instructions written by a developer to its inputs. This works well when the rules are clear and can be expressed reliably. A machine-learning workflow instead chooses a model family and uses data plus an objective to fit parameters. The resulting model can capture patterns that are hard to encode as hand-written rules, but it may be less transparent and can fail outside its training conditions. AI is a broad field; not every AI system learns from data.",
     application: "A fixed tax calculation is usually expressed as explicit rules. Identifying objects in varied photographs may benefit from a trained vision model.", takeaway: "Choose explicit rules for known logic and learned models for pattern-heavy tasks.", minutes: 4, author: "Mira Joshi", initials: "MJ",
-    diagram: { kind: "compare", labels: ["Rules", "Examples", "Task"], note: "Two ways to build computational behaviour" }, references: [{ label: "IBM: Artificial Intelligence Basics", url: "https://www.ibm.com/design/ai/basics/ai/" }],
+    diagram: { kind: "compare", labels: ["Rules", "Examples", "Task"], note: "Two ways to build computational behaviour" },
+    comparison: { left: { title: "Traditional code", text: "A person writes explicit rules that transform inputs into outputs." }, right: { title: "Machine learning", text: "A training process fits a model from examples, then applies it to new inputs." } }, references: [{ label: "IBM: Artificial Intelligence Basics", url: "https://www.ibm.com/design/ai/basics/ai/" }],
   },
   {
     id: "robot-sensors", category: "Robotics", title: "Sensors give a robot measurements, not understanding", intro: "A robot’s view of the world starts with physical measurements that its controller must interpret.",
@@ -176,7 +184,8 @@ export const articles: Article[] = [
     id: "satellite-orbits", category: "Science", title: "A satellite stays in orbit by continually falling around Earth", intro: "Gravity does not switch off in orbit. A satellite keeps missing the ground as it moves forward.",
     explanation: "Gravity continually accelerates an orbiting object toward Earth. At the same time, the object has sideways velocity. Its path curves as it falls, and if speed and direction suit the orbit, the curved path keeps carrying it around Earth instead of into the surface. Different orbital heights and shapes produce different periods and coverage patterns. Drag, gravity from other bodies, and other forces can perturb an orbit, so spacecraft may need small corrections.",
     application: "A low-Earth observation satellite can pass over different regions as Earth rotates beneath its orbital path.", takeaway: "Orbit is continuous free fall combined with enough sideways motion.", minutes: 4, author: "Nisha Rao", initials: "NR",
-    diagram: { kind: "orbit", labels: ["Gravity", "Forward motion", "Orbit"], note: "The falling path curves around Earth" }, references: [{ label: "NASA Space Place: What Is a Satellite?", url: "https://spaceplace.nasa.gov/satellite/en/" }],
+    diagram: { kind: "orbit", labels: ["Gravity", "Forward motion", "Orbit"], note: "The falling path curves around Earth" },
+    quiz: { question: "What keeps an object in orbit around Earth?", options: ["Gravity plus sideways motion", "No gravity in space", "Continuous rocket thrust"], answerIndex: 0, explanation: "Gravity continually bends the path while sideways velocity carries the object forward around Earth." }, references: [{ label: "NASA Space Place: What Is a Satellite?", url: "https://spaceplace.nasa.gov/satellite/en/" }],
   },
   {
     id: "semiconductors", category: "Science", title: "How semiconductors make electronic control possible", intro: "Semiconductors sit between conductors and insulators, and their conductivity can be changed in useful ways.",

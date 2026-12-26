@@ -4,7 +4,7 @@ import { useEffect } from "react";
 import Link from "next/link";
 import ArticleDiagram from "./ArticleDiagram";
 import BottomNav from "./BottomNav";
-import { ARTICLE_LEARNED_KEY, ARTICLE_LIKED_KEY, ARTICLE_PROGRESS_KEY, ARTICLE_SAVED_KEY, getRelatedArticles, type Article } from "../data/articles";
+import { ARTICLE_ACTIVITY_DAYS_KEY, ARTICLE_LEARNED_KEY, ARTICLE_LIKED_KEY, ARTICLE_PROGRESS_KEY, ARTICLE_SAVED_KEY, getRelatedArticles, type Article } from "../data/articles";
 import useStoredState from "../hooks/useStoredState";
 
 const EMPTY_IDS: string[] = [];
@@ -13,6 +13,7 @@ const EMPTY_PROGRESS: Record<string, number> = {};
 export default function ArticleReader({ article }: { article: Article }) {
   const [savedIds, setSavedIds] = useStoredState(ARTICLE_SAVED_KEY, EMPTY_IDS);
   const [learnedIds, setLearnedIds] = useStoredState(ARTICLE_LEARNED_KEY, EMPTY_IDS);
+  const [, setActivityDays] = useStoredState(ARTICLE_ACTIVITY_DAYS_KEY, EMPTY_IDS);
   const [likedIds, setLikedIds] = useStoredState(ARTICLE_LIKED_KEY, EMPTY_IDS);
   const [progressById, setProgressById] = useStoredState(ARTICLE_PROGRESS_KEY, EMPTY_PROGRESS);
   const progress = progressById[article.id] ?? 0;
@@ -37,6 +38,10 @@ export default function ArticleReader({ article }: { article: Article }) {
     setSavedIds((current) => current.includes(article.id) ? current.filter((id) => id !== article.id) : [...current, article.id]);
   };
   const toggleLearned = () => {
+    if (!learnedIds.includes(article.id)) {
+      const today = new Date().toISOString().slice(0, 10);
+      setActivityDays((current) => current.includes(today) ? current : [...current, today]);
+    }
     setLearnedIds((current) => current.includes(article.id) ? current.filter((id) => id !== article.id) : [...current, article.id]);
   };
   const toggleLiked = () => {
