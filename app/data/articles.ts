@@ -26,6 +26,12 @@ export const ARTICLE_ACTIVITY_DAYS_KEY = "pulse-learning-activity-days";
 
 export const articles: Article[] = [
   {
+    id: "led-colour-voltage", category: "ENTC", title: "An LED's colour is written in its voltage", intro: "Electrons cross a band gap and leave as light. A wider gap means a bluer photon and a higher voltage.",
+    explanation: "In an LED, electrons and holes recombine across the semiconductor's band gap, and the energy released leaves as a photon. Photon energy sets the colour: E equals hc divided by wavelength, so a 625 nm red photon carries 1.98 electronvolts and a 470 nm blue one carries 2.64. The junction therefore needs at least that much energy per electron, which is why the forward voltage rises from red to blue.",
+    application: "Measure a red LED and a blue one with a multimeter: about 1.9 volts against about 3, the same gap the colours show.", takeaway: "The colour of an LED is its band gap, so it is also its voltage.", minutes: 4, author: "Mansi Kale", initials: "MK",
+    diagram: { kind: "compare", labels: ["625 nm red", "470 nm blue", "Gap widens"], note: "Shorter wavelength means a wider gap and a higher forward voltage" }, references: [{ label: "Wikipedia: Light-emitting diode", url: "https://en.wikipedia.org/wiki/Light-emitting_diode" }, { label: "Wikipedia: Photon energy", url: "https://en.wikipedia.org/wiki/Photon_energy" }],
+  },
+  {
     id: "submarine-cables-latency", category: "General Knowledge", title: "The internet is a cable on the seafloor", intro: "Almost every message that crosses an ocean travels through glass, at two-thirds the speed of light. Distance is a hard floor.",
     explanation: "Submarine cables carry nearly all traffic between continents. Inside, light runs through silica at about 200,000 km per second, two-thirds of its vacuum speed, because glass has a refractive index near 1.45. Every kilometre of cable therefore costs about five microseconds, and the real route follows the seabed rather than the straight line on a map. Electronics can be made faster; the physics of glass cannot.",
     application: "Mumbai to Singapore is 3,900 km apart as the crow flies, so a round trip through glass cannot beat about 39 milliseconds.", takeaway: "Speed on the internet is set by distance and glass before bandwidth.", minutes: 4, author: "Mansi Kale", initials: "MK",
