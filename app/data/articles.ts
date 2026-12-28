@@ -26,6 +26,12 @@ export const ARTICLE_ACTIVITY_DAYS_KEY = "pulse-learning-activity-days";
 
 export const articles: Article[] = [
   {
+    id: "a4-paper-ratio", category: "General Knowledge", title: "Why A4 paper keeps its shape when you halve it", intro: "Fold A4 in half and the halves keep its proportions. Only one ratio does that: the square root of two.",
+    explanation: "Take a rectangle and halve it across the long side. For the halves to keep the parent's proportions, the long side must be the short side times the square root of two, because that is the only ratio where a over b equals b over half of a. The A series is built on it: A0 is one square metre, and each step halves the area, so A4 is one sixteenth of a square metre, 210 by 297 millimetres.",
+    application: "Print two A5 pages side by side on one A4 sheet and nothing is wasted: the margins and the ratio both line up exactly.", takeaway: "One ratio makes paper fold in half without changing its shape.", minutes: 3, author: "Mansi Kale", initials: "MK",
+    diagram: { kind: "compare", labels: ["A4", "Folded A5", "Ratio √2"], note: "Halving the long side leaves the proportions unchanged" }, references: [{ label: "Wikipedia: ISO 216 paper sizes", url: "https://en.wikipedia.org/wiki/ISO_216" }, { label: "Wikipedia: Paper size", url: "https://en.wikipedia.org/wiki/Paper_size" }],
+  },
+  {
     id: "led-colour-voltage", category: "ENTC", title: "An LED's colour is written in its voltage", intro: "Electrons cross a band gap and leave as light. A wider gap means a bluer photon and a higher voltage.",
     explanation: "In an LED, electrons and holes recombine across the semiconductor's band gap, and the energy released leaves as a photon. Photon energy sets the colour: E equals hc divided by wavelength, so a 625 nm red photon carries 1.98 electronvolts and a 470 nm blue one carries 2.64. The junction therefore needs at least that much energy per electron, which is why the forward voltage rises from red to blue.",
     application: "Measure a red LED and a blue one with a multimeter: about 1.9 volts against about 3, the same gap the colours show.", takeaway: "The colour of an LED is its band gap, so it is also its voltage.", minutes: 4, author: "Mansi Kale", initials: "MK",
