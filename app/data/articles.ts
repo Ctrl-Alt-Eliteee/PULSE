@@ -26,6 +26,12 @@ export const ARTICLE_ACTIVITY_DAYS_KEY = "pulse-learning-activity-days";
 
 export const articles: Article[] = [
   {
+    id: "noise-cancelling-wavelength", category: "Science", title: "Noise cancelling works on engines, not on voices", intro: "The headphones play the opposite of the noise. That works only when the wavelength is long and the sound is steady.",
+    explanation: "A microphone picks up the incoming noise and a processor generates a wave in antiphase, so the two pressures cancel where they meet at your ear. The trick needs the wavelength to be long against any timing error: at 100 Hz a wave is 3.4 metres long, at 4 kHz it is 8.6 centimetres, where a 25 microsecond slip is a tenth of a cycle and most of the noise survives. Low steady rumble cancels; speech does not.",
+    application: "Cabin noise in a plane sits below 500 Hz, where a wave is about 69 centimetres long. A crying baby sits far above it.", takeaway: "Cancelling sound needs a long wavelength and a steady, predictable noise.", minutes: 4, author: "Mansi Kale", initials: "MK",
+    diagram: { kind: "signal", labels: ["Noise", "Antiphase wave", "Silence"], note: "Two equal waves in opposite phase add up to nothing" }, references: [{ label: "Wikipedia: Active noise control", url: "https://en.wikipedia.org/wiki/Active_noise_control" }, { label: "Wikipedia: Speed of sound", url: "https://en.wikipedia.org/wiki/Speed_of_sound" }],
+  },
+  {
     id: "a4-paper-ratio", category: "General Knowledge", title: "Why A4 paper keeps its shape when you halve it", intro: "Fold A4 in half and the halves keep its proportions. Only one ratio does that: the square root of two.",
     explanation: "Take a rectangle and halve it across the long side. For the halves to keep the parent's proportions, the long side must be the short side times the square root of two, because that is the only ratio where a over b equals b over half of a. The A series is built on it: A0 is one square metre, and each step halves the area, so A4 is one sixteenth of a square metre, 210 by 297 millimetres.",
     application: "Print two A5 pages side by side on one A4 sheet and nothing is wasted: the margins and the ratio both line up exactly.", takeaway: "One ratio makes paper fold in half without changing its shape.", minutes: 3, author: "Mansi Kale", initials: "MK",
