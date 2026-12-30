@@ -26,6 +26,12 @@ export const ARTICLE_ACTIVITY_DAYS_KEY = "pulse-learning-activity-days";
 
 export const articles: Article[] = [
   {
+    id: "robot-arm-torque-reach", category: "Robotics", title: "A robot arm gets weaker the further it reaches", intro: "Torque is force times distance. Extend the same motor twice as far and it lifts half as much.",
+    explanation: "Every joint has a torque rating, and torque is force multiplied by the distance from the pivot. A shoulder motor that manages 100 newton metres can hold about 10 kilograms at one metre from its axis, because 10 kilograms weighs 98 newtons. Reach out to two metres and the same motor holds only 5 kilograms. Engineers quote payload at a stated reach for this reason: the number is meaningless without the distance, and the arm's own weight counts too.",
+    application: "A lab arm rated 5 kg at 0.5 m holds 2.5 kg at 1 m, and less once its own weight is counted.", takeaway: "Payload without a reach figure is not a specification, it is a hope.", minutes: 4, author: "Mansi Kale", initials: "MK",
+    diagram: { kind: "compare", labels: ["0.5 m reach", "1 m reach", "Half the payload"], note: "The same torque holds half the mass at twice the distance" }, references: [{ label: "Wikipedia: Torque", url: "https://en.wikipedia.org/wiki/Torque" }, { label: "Universal Robots: UR5 collaborative arm", url: "https://www.universal-robots.com/products/ur5-robot/" }],
+  },
+  {
     id: "noise-cancelling-wavelength", category: "Science", title: "Noise cancelling works on engines, not on voices", intro: "The headphones play the opposite of the noise. That works only when the wavelength is long and the sound is steady.",
     explanation: "A microphone picks up the incoming noise and a processor generates a wave in antiphase, so the two pressures cancel where they meet at your ear. The trick needs the wavelength to be long against any timing error: at 100 Hz a wave is 3.4 metres long, at 4 kHz it is 8.6 centimetres, where a 25 microsecond slip is a tenth of a cycle and most of the noise survives. Low steady rumble cancels; speech does not.",
     application: "Cabin noise in a plane sits below 500 Hz, where a wave is about 69 centimetres long. A crying baby sits far above it.", takeaway: "Cancelling sound needs a long wavelength and a steady, predictable noise.", minutes: 4, author: "Mansi Kale", initials: "MK",
