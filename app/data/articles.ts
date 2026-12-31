@@ -26,6 +26,12 @@ export const ARTICLE_ACTIVITY_DAYS_KEY = "pulse-learning-activity-days";
 
 export const articles: Article[] = [
   {
+    id: "stateless-chat-history", category: "AI", title: "Your chatbot rereads the whole conversation every turn", intro: "The model has no memory of your last message. The app sends the entire chat again, every single time.",
+    explanation: "A chat model is stateless: each request carries the system prompt, every earlier message and every earlier reply, plus the new line. The model reads that whole stack and predicts the next tokens. Nothing is retained between calls, so a long conversation costs roughly the sum of its own history, growing with the square of its length. That is why long chats slow down, cost more and start losing the beginning.",
+    application: "Fifty turns of a hundred tokens each means 127,500 tokens read in total, about 25 times the text you actually typed.", takeaway: "The model never remembers you; the app keeps resending you to it.", minutes: 4, author: "Mansi Kale", initials: "MK",
+    diagram: { kind: "flow", labels: ["Your turn", "Full history", "Next token"], note: "Every request carries the whole conversation again" }, references: [{ label: "OpenAI API docs: Conversation state", url: "https://platform.openai.com/docs/guides/conversation-state" }, { label: "OpenAI API docs: Key concepts (context length)", url: "https://platform.openai.com/docs/concepts" }],
+  },
+  {
     id: "robot-arm-torque-reach", category: "Robotics", title: "A robot arm gets weaker the further it reaches", intro: "Torque is force times distance. Extend the same motor twice as far and it lifts half as much.",
     explanation: "Every joint has a torque rating, and torque is force multiplied by the distance from the pivot. A shoulder motor that manages 100 newton metres can hold about 10 kilograms at one metre from its axis, because 10 kilograms weighs 98 newtons. Reach out to two metres and the same motor holds only 5 kilograms. Engineers quote payload at a stated reach for this reason: the number is meaningless without the distance, and the arm's own weight counts too.",
     application: "A lab arm rated 5 kg at 0.5 m holds 2.5 kg at 1 m, and less once its own weight is counted.", takeaway: "Payload without a reach figure is not a specification, it is a hope.", minutes: 4, author: "Mansi Kale", initials: "MK",
