@@ -26,6 +26,12 @@ export const ARTICLE_ACTIVITY_DAYS_KEY = "pulse-learning-activity-days";
 
 export const articles: Article[] = [
   {
+    id: "horizon-distance", category: "General Knowledge", title: "The horizon is closer than you think", intro: "Standing at eye height you can see under five kilometres before the Earth curves away from you.",
+    explanation: "The horizon is where your line of sight grazes the sphere you are standing on. Its distance is the square root of twice the Earth's radius times your height above the surface, so it grows with the square root of height rather than height itself. At 1.7 metres that is 4.7 kilometres; from a hill 100 metres up it is 36 kilometres; from an airliner at 10 kilometres it is 357.",
+    application: "This is why a ship's hull vanishes before its mast, and why a masthead lookout buys distance far more cheaply than a taller deck.", takeaway: "Distance to the horizon grows with the square root of your height.", minutes: 3, author: "Mansi Kale", initials: "MK",
+    diagram: { kind: "map", labels: ["Eye height", "Horizon", "Curvature"], note: "The line of sight is tangent to a sphere" }, references: [{ label: "Wikipedia: Horizon (distance formula and refraction)", url: "https://en.wikipedia.org/wiki/Horizon" }],
+  },
+  {
     id: "microwave-not-resonance", category: "Science", title: "A microwave does not target a water resonance", intro: "The story that microwaves match a frequency water loves is wrong. Any polar molecule will turn in the field.",
     explanation: "Dielectric heating does not need a resonance: an alternating electric field makes polar molecules rotate as they try to line up, and that rotation becomes heat. All polar molecules join in, over a wide range of frequencies, so the oven's number is a compromise rather than a target. 2.45 GHz gives a 12.2 cm wavelength, which penetrates a couple of centimetres and sits in a band reserved for this use; industrial ovens drop to 915 MHz to reach deeper.",
     application: "A 12.2 cm wave leaves hot and cold spots roughly half a wavelength, 6 cm, apart, and the turntable turns the food through them.", takeaway: "A microwave does not tune to water; it just turns whatever is polar.", minutes: 3, author: "Mansi Kale", initials: "MK",
