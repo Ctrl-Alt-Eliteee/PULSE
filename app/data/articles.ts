@@ -26,6 +26,12 @@ export const ARTICLE_ACTIVITY_DAYS_KEY = "pulse-learning-activity-days";
 
 export const articles: Article[] = [
   {
+    id: "microwave-not-resonance", category: "Science", title: "A microwave does not target a water resonance", intro: "The story that microwaves match a frequency water loves is wrong. Any polar molecule will turn in the field.",
+    explanation: "Dielectric heating does not need a resonance: an alternating electric field makes polar molecules rotate as they try to line up, and that rotation becomes heat. All polar molecules join in, over a wide range of frequencies, so the oven's number is a compromise rather than a target. 2.45 GHz gives a 12.2 cm wavelength, which penetrates a couple of centimetres and sits in a band reserved for this use; industrial ovens drop to 915 MHz to reach deeper.",
+    application: "A 12.2 cm wave leaves hot and cold spots roughly half a wavelength, 6 cm, apart, and the turntable turns the food through them.", takeaway: "A microwave does not tune to water; it just turns whatever is polar.", minutes: 3, author: "Mansi Kale", initials: "MK",
+    diagram: { kind: "signal", labels: ["2.45 GHz", "Polar molecules", "Heat"], note: "A flipping field makes polar molecules turn, whatever the frequency" }, references: [{ label: "Wikipedia: Microwave oven (dielectric heating and ISM bands)", url: "https://en.wikipedia.org/wiki/Microwave_oven" }, { label: "Wikipedia: ISM radio band", url: "https://en.wikipedia.org/wiki/ISM_radio_band" }],
+  },
+  {
     id: "gps-50-bits", category: "ENTC", title: "GPS sends its data at fifty bits a second", intro: "The satellites whisper. Their whole navigation message runs slower than a dial-up modem, and a receiver waits minutes for it.",
     explanation: "Each GPS satellite transmits its navigation message at 50 bits per second, spread across a much wider radio band so a faint signal can still be recovered. A full almanac describing every satellite's rough orbit takes 12.5 minutes to arrive; the precise ephemeris for one satellite takes 30 seconds. Range comes from timing the signal's travel, but knowing where to look, and where the satellite is, depends on that trickle of data.",
     application: "Older receivers sat for minutes without an almanac before their first fix, because each satellite's data still arrives at 50 bits a second.", takeaway: "The signal that finds you is mostly spent telling the receiver where to look.", minutes: 4, author: "Mansi Kale", initials: "MK",
