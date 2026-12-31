@@ -26,6 +26,12 @@ export const ARTICLE_ACTIVITY_DAYS_KEY = "pulse-learning-activity-days";
 
 export const articles: Article[] = [
   {
+    id: "gps-50-bits", category: "ENTC", title: "GPS sends its data at fifty bits a second", intro: "The satellites whisper. Their whole navigation message runs slower than a dial-up modem, and a receiver waits minutes for it.",
+    explanation: "Each GPS satellite transmits its navigation message at 50 bits per second, spread across a much wider radio band so a faint signal can still be recovered. A full almanac describing every satellite's rough orbit takes 12.5 minutes to arrive; the precise ephemeris for one satellite takes 30 seconds. Range comes from timing the signal's travel, but knowing where to look, and where the satellite is, depends on that trickle of data.",
+    application: "Older receivers sat for minutes without an almanac before their first fix, because each satellite's data still arrives at 50 bits a second.", takeaway: "The signal that finds you is mostly spent telling the receiver where to look.", minutes: 4, author: "Mansi Kale", initials: "MK",
+    diagram: { kind: "orbit", labels: ["Satellite", "50 bit/s", "Receiver"], note: "A faint signal carries the constellation's map very slowly" }, references: [{ label: "Wikipedia: GPS signals (navigation message, almanac, ephemeris)", url: "https://en.wikipedia.org/wiki/GPS_signals" }],
+  },
+  {
     id: "stateless-chat-history", category: "AI", title: "Your chatbot rereads the whole conversation every turn", intro: "The model has no memory of your last message. The app sends the entire chat again, every single time.",
     explanation: "A chat model is stateless: each request carries the system prompt, every earlier message and every earlier reply, plus the new line. The model reads that whole stack and predicts the next tokens. Nothing is retained between calls, so a long conversation costs roughly the sum of its own history, growing with the square of its length. That is why long chats slow down, cost more and start losing the beginning.",
     application: "Fifty turns of a hundred tokens each means 127,500 tokens read in total, about 25 times the text you actually typed.", takeaway: "The model never remembers you; the app keeps resending you to it.", minutes: 4, author: "Mansi Kale", initials: "MK",
