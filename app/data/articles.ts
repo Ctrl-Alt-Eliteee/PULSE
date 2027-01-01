@@ -26,6 +26,12 @@ export const ARTICLE_ACTIVITY_DAYS_KEY = "pulse-learning-activity-days";
 
 export const articles: Article[] = [
   {
+    id: "temperature-sampling", category: "AI", title: "A model's temperature dial reshapes its odds", intro: "The same prompt gives different answers because the model samples from a distribution, and one setting sharpens or flattens it.",
+    explanation: "A language model ends each step with a score for every token in its vocabulary. Those scores become probabilities through a softmax, and temperature divides them first: below one it exaggerates the gaps, above one it flattens them. Two candidates scoring 2 and 1 come out 73 and 27 percent at temperature 1, 88 and 12 at 0.5, and 62 and 38 at 2. At zero the top token always wins.",
+    application: "Coding tools set it near zero for repeatable output; story generators raise it, and the same prompt stops having one right answer.", takeaway: "Temperature does not add knowledge, it only changes how boldly the model picks.", minutes: 3, author: "Mansi Kale", initials: "MK",
+    diagram: { kind: "compare", labels: ["Low temperature", "High temperature", "Same scores"], note: "One dial sharpens or flattens the same distribution" }, references: [{ label: "Hugging Face: How to generate text (sampling and temperature)", url: "https://huggingface.co/blog/how-to-generate" }],
+  },
+  {
     id: "drone-altitude-thrust", category: "Robotics", title: "A drone loses half its thrust at six kilometres", intro: "Thrust comes from pushing air down. Thin mountain air gives the same propellers far less to push against.",
     explanation: "A rotor's thrust is proportional to air density, and density falls with altitude: the standard atmosphere drops from 1.225 kilograms per cubic metre at sea level to about 0.66 at 6,000 metres, 54 percent of it. To hover the same weight there, a propeller must spin about 1.36 times faster, because thrust goes with the square of speed. That is the margin mountain flyers lose, and why Mars helicopters spin so much faster than Earth ones.",
     application: "At 6,000 m a drone rated for 1 kg lifts about 540 g at the same rpm, so mountain pilots fit larger props.", takeaway: "Altitude is a payload limit, because thrust is only as good as the air.", minutes: 4, author: "Mansi Kale", initials: "MK",
