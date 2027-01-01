@@ -26,6 +26,12 @@ export const ARTICLE_ACTIVITY_DAYS_KEY = "pulse-learning-activity-days";
 
 export const articles: Article[] = [
   {
+    id: "phone-bandwidth", category: "ENTC", title: "A phone call throws away most of your voice", intro: "Telephone audio covers 300 to 3,400 hertz, a thin slice of what you can hear. The rest never leaves the handset.",
+    explanation: "Narrowband telephony was designed around intelligibility, not fidelity. Sampling 8,000 times a second captures frequencies up to 4,000 hertz, and 8-bit companding gives 64 kilobits per second, which was a sensible load for the networks of the 1960s. The band 300 to 3,400 hertz carries enough of speech's energy to identify words, so consonants and pitch survive, while the low rumble and the crisp top of a voice are cut away.",
+    application: "Hold music sounds thin and 's' and 'f' blur on a bad line because the top octaves that separate them are gone.", takeaway: "A phone call is engineered for being understood, not for being enjoyed.", minutes: 3, author: "Mansi Kale", initials: "MK",
+    diagram: { kind: "signal", labels: ["Wideband voice", "300-3,400 Hz", "Phone line"], note: "Only the middle of the voice survives the codec" }, references: [{ label: "Wikipedia: G.711 (narrowband telephony codec)", url: "https://en.wikipedia.org/wiki/G.711" }, { label: "Wikipedia: Voice frequency (telephony audio bands)", url: "https://en.wikipedia.org/wiki/Voice_frequency" }],
+  },
+  {
     id: "ipv4-exhaustion", category: "General Knowledge", title: "The internet ran out of addresses years ago", intro: "IPv4 has room for 4.3 billion addresses, fewer than there are people. The fix was to stop giving everyone one.",
     explanation: "An IPv4 address is 32 bits, so the space holds two to the power of 32, about 4.29 billion addresses. In 2011 the central pool ran dry. The stopgap is network address translation: your router holds one public address and hands out private ones behind it, rewriting headers as traffic passes. IPv6 fixes it properly with 128 bits, which is about 340 undecillion addresses, more than enough for anything foreseeable.",
     application: "Your phone, laptop and TV almost certainly share one public address, which is why a service outside your home cannot dial them directly.", takeaway: "The internet did not grow a bigger address book; it hid devices behind one door.", minutes: 3, author: "Mansi Kale", initials: "MK",
