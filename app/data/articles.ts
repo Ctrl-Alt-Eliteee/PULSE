@@ -26,6 +26,12 @@ export const ARTICLE_ACTIVITY_DAYS_KEY = "pulse-learning-activity-days";
 
 export const articles: Article[] = [
   {
+    id: "drone-altitude-thrust", category: "Robotics", title: "A drone loses half its thrust at six kilometres", intro: "Thrust comes from pushing air down. Thin mountain air gives the same propellers far less to push against.",
+    explanation: "A rotor's thrust is proportional to air density, and density falls with altitude: the standard atmosphere drops from 1.225 kilograms per cubic metre at sea level to about 0.66 at 6,000 metres, 54 percent of it. To hover the same weight there, a propeller must spin about 1.36 times faster, because thrust goes with the square of speed. That is the margin mountain flyers lose, and why Mars helicopters spin so much faster than Earth ones.",
+    application: "At 6,000 m a drone rated for 1 kg lifts about 540 g at the same rpm, so mountain pilots fit larger props.", takeaway: "Altitude is a payload limit, because thrust is only as good as the air.", minutes: 4, author: "Mansi Kale", initials: "MK",
+    diagram: { kind: "compare", labels: ["Sea level", "6,000 m", "54% thrust"], note: "Same propeller, thinner air, less to push against" }, references: [{ label: "NASA Glenn: Earth Atmosphere Model", url: "https://www.grc.nasa.gov/www/k-12/airplane/atmosmet.html" }],
+  },
+  {
     id: "horizon-distance", category: "General Knowledge", title: "The horizon is closer than you think", intro: "Standing at eye height you can see under five kilometres before the Earth curves away from you.",
     explanation: "The horizon is where your line of sight grazes the sphere you are standing on. Its distance is the square root of twice the Earth's radius times your height above the surface, so it grows with the square root of height rather than height itself. At 1.7 metres that is 4.7 kilometres; from a hill 100 metres up it is 36 kilometres; from an airliner at 10 kilometres it is 357.",
     application: "This is why a ship's hull vanishes before its mast, and why a masthead lookout buys distance far more cheaply than a taller deck.", takeaway: "Distance to the horizon grows with the square root of your height.", minutes: 3, author: "Mansi Kale", initials: "MK",
