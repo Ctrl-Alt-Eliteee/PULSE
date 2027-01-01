@@ -26,6 +26,12 @@ export const ARTICLE_ACTIVITY_DAYS_KEY = "pulse-learning-activity-days";
 
 export const articles: Article[] = [
   {
+    id: "ipv4-exhaustion", category: "General Knowledge", title: "The internet ran out of addresses years ago", intro: "IPv4 has room for 4.3 billion addresses, fewer than there are people. The fix was to stop giving everyone one.",
+    explanation: "An IPv4 address is 32 bits, so the space holds two to the power of 32, about 4.29 billion addresses. In 2011 the central pool ran dry. The stopgap is network address translation: your router holds one public address and hands out private ones behind it, rewriting headers as traffic passes. IPv6 fixes it properly with 128 bits, which is about 340 undecillion addresses, more than enough for anything foreseeable.",
+    application: "Your phone, laptop and TV almost certainly share one public address, which is why a service outside your home cannot dial them directly.", takeaway: "The internet did not grow a bigger address book; it hid devices behind one door.", minutes: 3, author: "Mansi Kale", initials: "MK",
+    diagram: { kind: "flow", labels: ["Private devices", "NAT router", "One public IP"], note: "Many devices share a single public address" }, references: [{ label: "Wikipedia: IPv4 address exhaustion", url: "https://en.wikipedia.org/wiki/IPv4_address_exhaustion" }],
+  },
+  {
     id: "temperature-sampling", category: "AI", title: "A model's temperature dial reshapes its odds", intro: "The same prompt gives different answers because the model samples from a distribution, and one setting sharpens or flattens it.",
     explanation: "A language model ends each step with a score for every token in its vocabulary. Those scores become probabilities through a softmax, and temperature divides them first: below one it exaggerates the gaps, above one it flattens them. Two candidates scoring 2 and 1 come out 73 and 27 percent at temperature 1, 88 and 12 at 0.5, and 62 and 38 at 2. At zero the top token always wins.",
     application: "Coding tools set it near zero for repeatable output; story generators raise it, and the same prompt stops having one right answer.", takeaway: "Temperature does not add knowledge, it only changes how boldly the model picks.", minutes: 3, author: "Mansi Kale", initials: "MK",
