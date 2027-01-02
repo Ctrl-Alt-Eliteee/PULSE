@@ -26,6 +26,12 @@ export const ARTICLE_ACTIVITY_DAYS_KEY = "pulse-learning-activity-days";
 
 export const articles: Article[] = [
   {
+    id: "capacitor-blocks-dc", category: "ENTC", title: "A capacitor passes changes and blocks steady current", intro: "The same part blocks a battery and passes a signal, depending on how fast the voltage moves.",
+    explanation: "Current through a capacitor only flows while its voltage is changing, because charge has to build on the plates. A battery holds a steady voltage, so after a brief inrush the current stops. An alternating signal keeps reversing, so charge keeps moving and the capacitor looks like a conductor. Its opposition falls as frequency rises: a 100 microfarad capacitor is about 32 ohms at 50 hertz and 0.16 ohms at 10 kilohertz.",
+    application: "This is why a speaker crossover sends bass to the woofer through an inductor and treble to the tweeter through a capacitor.", takeaway: "A capacitor does not resist current, it resists change in voltage.", minutes: 3, author: "Mansi Kale", initials: "MK",
+    diagram: { kind: "signal", labels: ["Steady DC", "Changing AC", "Charge flows"], note: "Current flows only while the voltage moves" }, references: [{ label: "Wikipedia: Capacitor (reactance and DC blocking)", url: "https://en.wikipedia.org/wiki/Capacitor" }],
+  },
+  {
     id: "adversarial-patch", category: "AI", title: "A small sticker can hide you from a camera", intro: "Image models read gradients, so an attacker can design a patch that the model is trained to misread, then print it.",
     explanation: "A detector is a function from pixels to labels, and functions can be differentiated. An adversarial patch is found by optimising a small image so that, wherever it is placed, the model's output moves toward a chosen wrong answer. Because the patch is optimised rather than drawn, it can look like noise or a printed sticker. In a 1920 by 1080 frame, a 40 by 40 patch covers 0.08 percent of the pixels.",
     application: "It also works with a printed sticker held in front of the lens, not only with pixels edited on a disk.", takeaway: "A model sees what its gradients allow an attacker to shape.", minutes: 4, author: "Mansi Kale", initials: "MK",
