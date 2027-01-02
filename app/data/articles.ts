@@ -26,6 +26,12 @@ export const ARTICLE_ACTIVITY_DAYS_KEY = "pulse-learning-activity-days";
 
 export const articles: Article[] = [
   {
+    id: "wagon-wheel-aliasing", category: "Science", title: "Why a wheel on film turns backwards", intro: "A film camera takes 24 pictures a second. Turn a spoked wheel fast enough and each picture catches a different spoke.",
+    explanation: "Filming is sampling, and a wheel with identical spokes repeats every 360 divided by the number of spokes. If a wheel with twelve spokes turns between 15 and 30 degrees per frame, the next spoke lands slightly short of where the previous one was, so the eye reads a small backward step. At 24 frames a second that is 60 to 120 revolutions per minute; faster, and the wheel appears to crawl forward slowly.",
+    application: "Helicopter rotors and drone props do the same on video: the blades look like they hover or turn slowly, while the sound says otherwise.", takeaway: "A camera does not record motion, it samples it, and sampling can lie.", minutes: 3, author: "Mansi Kale", initials: "MK",
+    diagram: { kind: "cycle", labels: ["Frame 1", "Frame 2", "Spoke repeats"], note: "Identical spokes make the frame rate ambiguous" }, references: [{ label: "Wikipedia: Wagon-wheel effect (temporal aliasing)", url: "https://en.wikipedia.org/wiki/Wagon-wheel_effect" }],
+  },
+  {
     id: "phone-bandwidth", category: "ENTC", title: "A phone call throws away most of your voice", intro: "Telephone audio covers 300 to 3,400 hertz, a thin slice of what you can hear. The rest never leaves the handset.",
     explanation: "Narrowband telephony was designed around intelligibility, not fidelity. Sampling 8,000 times a second captures frequencies up to 4,000 hertz, and 8-bit companding gives 64 kilobits per second, which was a sensible load for the networks of the 1960s. The band 300 to 3,400 hertz carries enough of speech's energy to identify words, so consonants and pitch survive, while the low rumble and the crisp top of a voice are cut away.",
     application: "Hold music sounds thin and 's' and 'f' blur on a bad line because the top octaves that separate them are gone.", takeaway: "A phone call is engineered for being understood, not for being enjoyed.", minutes: 3, author: "Mansi Kale", initials: "MK",
