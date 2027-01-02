@@ -26,6 +26,12 @@ export const ARTICLE_ACTIVITY_DAYS_KEY = "pulse-learning-activity-days";
 
 export const articles: Article[] = [
   {
+    id: "quadcopter-yaw-torque", category: "Robotics", title: "A quadcopter steers by spinning some props harder", intro: "There is no rudder. A quadcopter turns by making one diagonal pair of motors outrun the other.",
+    explanation: "Each propeller pushes air down, and the air pushes back with a torque that tries to spin the frame the other way. Opposite propellers turn opposite ways so the torques normally cancel. Speed up the clockwise pair and slow the anticlockwise one, and the frame yaws toward the slower pair. Because drag torque rises with the square of speed, a 5 percent rpm difference gives roughly 10 percent more torque on one side.",
+    application: "It is why a quadcopter can hold a heading while hovering, and why a bent prop shows up as a slow yaw drift.", takeaway: "A drone turns without a rudder, by letting one pair of props win.", minutes: 4, author: "Mansi Kale", initials: "MK",
+    diagram: { kind: "flow", labels: ["CW pair faster", "Reaction torque", "Yaw"], note: "Unbalanced prop torque turns the frame" }, references: [{ label: "Wikipedia: Quadcopter (yaw by net torque)", url: "https://en.wikipedia.org/wiki/Quadcopter" }],
+  },
+  {
     id: "wagon-wheel-aliasing", category: "Science", title: "Why a wheel on film turns backwards", intro: "A film camera takes 24 pictures a second. Turn a spoked wheel fast enough and each picture catches a different spoke.",
     explanation: "Filming is sampling, and a wheel with identical spokes repeats every 360 divided by the number of spokes. If a wheel with twelve spokes turns between 15 and 30 degrees per frame, the next spoke lands slightly short of where the previous one was, so the eye reads a small backward step. At 24 frames a second that is 60 to 120 revolutions per minute; faster, and the wheel appears to crawl forward slowly.",
     application: "Helicopter rotors and drone props do the same on video: the blades look like they hover or turn slowly, while the sound says otherwise.", takeaway: "A camera does not record motion, it samples it, and sampling can lie.", minutes: 3, author: "Mansi Kale", initials: "MK",
