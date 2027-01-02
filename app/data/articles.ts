@@ -26,6 +26,12 @@ export const ARTICLE_ACTIVITY_DAYS_KEY = "pulse-learning-activity-days";
 
 export const articles: Article[] = [
   {
+    id: "adversarial-patch", category: "AI", title: "A small sticker can hide you from a camera", intro: "Image models read gradients, so an attacker can design a patch that the model is trained to misread, then print it.",
+    explanation: "A detector is a function from pixels to labels, and functions can be differentiated. An adversarial patch is found by optimising a small image so that, wherever it is placed, the model's output moves toward a chosen wrong answer. Because the patch is optimised rather than drawn, it can look like noise or a printed sticker. In a 1920 by 1080 frame, a 40 by 40 patch covers 0.08 percent of the pixels.",
+    application: "It also works with a printed sticker held in front of the lens, not only with pixels edited on a disk.", takeaway: "A model sees what its gradients allow an attacker to shape.", minutes: 4, author: "Mansi Kale", initials: "MK",
+    diagram: { kind: "layers", labels: ["Photo", "Sticker", "Wrong label"], note: "A small optimised patch overrides the scene" }, references: [{ label: "Brown et al., Adversarial Patch (arXiv)", url: "https://arxiv.org/abs/1712.09665" }],
+  },
+  {
     id: "quadcopter-yaw-torque", category: "Robotics", title: "A quadcopter steers by spinning some props harder", intro: "There is no rudder. A quadcopter turns by making one diagonal pair of motors outrun the other.",
     explanation: "Each propeller pushes air down, and the air pushes back with a torque that tries to spin the frame the other way. Opposite propellers turn opposite ways so the torques normally cancel. Speed up the clockwise pair and slow the anticlockwise one, and the frame yaws toward the slower pair. Because drag torque rises with the square of speed, a 5 percent rpm difference gives roughly 10 percent more torque on one side.",
     application: "It is why a quadcopter can hold a heading while hovering, and why a bent prop shows up as a slow yaw drift.", takeaway: "A drone turns without a rudder, by letting one pair of props win.", minutes: 4, author: "Mansi Kale", initials: "MK",
